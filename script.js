@@ -1,29 +1,17 @@
-(function () {
-  const example = document.getElementById('example')
-  const cw1 = document.getElementById('cw1')
-  const cw2 = document.getElementById('cw2')
-  const cw3 = document.getElementById('cw3')
-  const answer = document.getElementById('answer')
+(function() {
+  const tb_country = document.getElementById('tb-country')
+  const tb_capital = document.getElementById('tb-capital')
+  const tb_population = document.getElementById('tb-population')
+  const tb_region = document.getElementById('tb-region')
+  const tb_subregion = document.getElementById('tb-subregion')
 
-  example.addEventListener("click", function () {
-    fetch('https://jsonplaceholder.typicode.com/posts')
-      .then(response => response.json())
-      .then(array => {
-        console.log(array)
-        answer.innerHTML = JSON.stringify(array);
-      })
-  })
-
-  cw1.addEventListener("click", function () {
-    //TODO
-  })
-
-  cw2.addEventListener("click", function () {
-    //TODO
-  })
-
-  cw3.addEventListener("click", function () {
-    //TODO
-  })
-
+  fetch('https://restcountries.com/v3.1/capital/Warsaw')
+    .then(response => response.json())
+    .then(country => {
+      tb_country.innerHTML = country[0].name.common;
+      tb_capital.innerHTML = country[0].capital[0];
+      tb_population.innerHTML = country[0].population;
+      tb_region.innerHTML = country[0].region;
+      tb_subregion.innerHTML = country[0].subregion;
+    });
 })();
